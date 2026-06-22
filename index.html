@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special Birthday Portal</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#020617,#0f172a,#1e3a8a);
+    font-family:'Segoe UI',sans-serif;
+    overflow:hidden;
+    color:white;
+}
+
+body::before{
+    content:"";
+    position:absolute;
+    width:200%;
+    height:200%;
+    background:
+    radial-gradient(circle,rgba(96,165,250,.15) 1px,transparent 1px);
+    background-size:40px 40px;
+    animation:move 20s linear infinite;
+}
+
+@keyframes move{
+    from{transform:translate(0,0);}
+    to{transform:translate(-200px,-200px);}
+}
+
+.card{
+    position:relative;
+    z-index:2;
+    width:90%;
+    max-width:700px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(12px);
+    border:1px solid rgba(255,255,255,0.15);
+    border-radius:25px;
+    padding:35px;
+    text-align:center;
+    box-shadow:0 0 40px rgba(96,165,250,.35);
+}
+
+h1{
+    color:#93c5fd;
+    font-size:2.4rem;
+    margin-bottom:10px;
+}
+
+.glow{
+    animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{ text-shadow:0 0 10px #60a5fa; }
+    to{ text-shadow:0 0 25px #93c5fd; }
+}
+
+.msg{
+    margin-top:20px;
+    line-height:1.8;
+    font-size:1.1rem;
+}
+
+.btn{
+    margin-top:25px;
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    background:#60a5fa;
+    color:white;
+    cursor:pointer;
+    font-size:1rem;
+    transition:.3s;
+}
+
+.btn:hover{
+    transform:scale(1.08);
+}
+
+.hidden{
+    display:none;
+    margin-top:25px;
+    font-size:1.2rem;
+    color:#bfdbfe;
+}
+
+.countdown{
+    margin-top:15px;
+    color:#93c5fd;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1 class="glow">⚡ Birthday Portal Opened ⚡</h1>
+
+<h2>For [DOST KA NAAM]</h2>
+
+<p class="countdown" id="count">
+Loading Special Message...
+</p>
+
+<div id="main" class="hidden">
+
+<p class="msg">
+🎉 Happy Birthday! 🎉<br><br>
+
+Aaj ka din special hai.<br>
+Ek aur level unlock ho gaya! 😎<br><br>
+
+Khush raho, mehnat karte raho,
+aur apne goals ko achieve karte raho.<br><br>
+
+May this year bring success,
+great memories, and lots of happiness. ✨
+</p>
+
+<button class="btn" onclick="showSecret()">
+🔓 Open Secret Message
+</button>
+
+<p id="secret" class="hidden">
+🌟 You are the honored one today! 🌟
+</p>
+
+</div>
+
+</div>
+
+<script>
+let sec = 5;
+let timer = setInterval(()=>{
+document.getElementById("count").innerHTML =
+"Opening in " + sec + "...";
+
+sec--;
+
+if(sec < 0){
+clearInterval(timer);
+document.getElementById("count").style.display="none";
+document.getElementById("main").classList.remove("hidden");
+}
+},1000);
+
+function showSecret(){
+document.getElementById("secret").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
